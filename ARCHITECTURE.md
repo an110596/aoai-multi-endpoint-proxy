@@ -17,6 +17,7 @@ This document describes the proposed Python-first architecture for the Azure Ope
 - **HTTP Client**: `httpx` (async + streaming)
 - **Config**: TOML (`tomllib` / `tomli`)
 - **Logging**: `logging` + rotation handlers
+- **State**: in-memory sticky map + error-rate window stats
 
 ## Logical Flow
 
@@ -57,6 +58,12 @@ This document describes the proposed Python-first architecture for the Azure Ope
 - Client disconnects are logged as errors.
 - Streaming timeouts are configurable.
 
+## Request Compatibility
+
+- Proxy is pass-through; no payload transformation.
+- Replace only the client API key with upstream AOAI key.
+- Forward all other headers unless explicitly unsafe.
+
 ## Logging & Retention
 
 - File output.
@@ -65,8 +72,11 @@ This document describes the proposed Python-first architecture for the Azure Ope
 - No generated content is logged.
 - Rotation proposal: daily + size cap (e.g., 100MB).
 
+## Alerting
+
+- Send system notifications when response error rate exceeds a configured threshold.
+
 ## Deployment Notes
 
 - Target: intranet server.
 - No secrets in repo; configuration stored outside version control.
-*** End Patch"}}

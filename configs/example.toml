@@ -1,0 +1,37 @@
+# Example configuration (no real secrets)
+
+[[endpoints]]
+name = "eastus-01"
+base_url = "https://aoai-eastus.example.com"
+api_key = "REPLACE_WITH_AOAI_KEY_1"
+
+[[endpoints]]
+name = "westus-01"
+base_url = "https://aoai-westus.example.com"
+api_key = "REPLACE_WITH_AOAI_KEY_2"
+
+[routing]
+sticky_ttl_seconds = 1800
+error_rate_window_seconds = 300
+error_status_codes = [429, 500, 502, 503, 504]
+minimum_sample_size = 20
+rate_limit_status_codes = [429]
+
+[timeouts]
+connect_seconds = 10
+read_seconds = 60
+stream_seconds = 300
+
+[logging]
+path = "/var/log/aoai-proxy/requests.log"
+rotation = "daily"
+max_size_mb = 100
+retention_days = 30
+
+[auth]
+# Client API keys allowed to use the proxy.
+# Format: ASCII 32-64 chars, A-Z a-z 0-9 - _
+clients = [
+  "client_example_key_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "client_example_key_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+]
